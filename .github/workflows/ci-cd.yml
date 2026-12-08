@@ -1,0 +1,33 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  deploy:
+    name: Netlify'a yayinla
+    # Sadece main'e push edildiginde yayinlanir, PR'larda calismaz
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Sadece yayinlanacak dosyalari dist klasorune koy
+      # (firestore.rules, firebase.json gibi dosyalar sitede gorunmesin)
+      - name: Yayin klasorunu hazirla
+        run: |
+          mkdir dist
+          cp index.html dist/
+
+      - name: Netlify deploy
+        run: npx --yes netlify-cli deploy --dir=dist --prod --no-build
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
