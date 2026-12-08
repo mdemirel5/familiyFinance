@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kumbara Defteri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FBF7EF;
+      --paper-line: #E4DCC8;
+      --ink: #23324D;
+      --ink-soft: #5B6B85;
+      --green: #2F6F4E;
+      --green-bg: #E4EEE6;
+      --red: #B23A3A;
+      --red-bg: #F5E5E2;
+      --gold: #C9A227;
+      --gold-soft: #F1E4B8;
+      --card: #FFFFFF;
+      --shadow: 0 1px 2px rgba(35, 50, 77, 0.06), 0 8px 24px rgba(35, 50, 77, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(var(--paper-line) 1px, transparent 1px);
+      background-size: 100% 34px;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', sans-serif;
+      min-height: 100vh;
+      padding: 32px 20px 80px;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 30px;
+      margin: 0;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .today-chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-soft);
+      border: 1px solid var(--paper-line);
+      background: var(--card);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .conn-chip {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--paper-line);
+      background: var(--card);
+      color: var(--ink-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .conn-chip.ok {
+      color: var(--green);
+    }
+
+    .conn-chip.err {
+      color: var(--red);
+      border-color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .admin-chip {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--paper-line);
+      background: var(--card);
+      color: var(--ink-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .admin-chip:hover {
+      border-color: var(--ink-soft);
+    }
+
+    .admin-chip.on {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 4px 14px;
+      margin-bottom: 4px;
+    }
+
+    .tabs::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .tabs::-webkit-scrollbar-thumb {
+      background: var(--paper-line);
+      border-radius: 4px;
+    }
+
+    .tab {
+      position: relative;
+      flex-shrink: 0;
+      background: var(--card);
+      border: 1px solid var(--paper-line);
+      border-bottom: none;
+      padding: 10px 18px 12px;
+      border-radius: 10px 10px 0 0;
+      cursor: pointer;
+      font-family: 'IBM Plex Sans', sans-serif;
+      text-align: left;
+      min-width: 128px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .tab:hover {
+      transform: translateY(-2px);
+    }
+
+    .tab.active {
+      box-shadow: var(--shadow);
+      z-index: 2;
+    }
+
+    .tab .ribbon {
+      position: absolute;
+      top: -2px;
+      left: 14px;
+      width: 10px;
+      height: 22px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+    }
+
+    .tab .tname {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      font-size: 14px;
+      margin-left: 16px;
+    }
+
+    .tab .tbal {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-left: 16px;
+      margin-top: 2px;
+    }
+
+    .tab.active .tbal {
+      color: var(--ink);
+    }
+
+    .lock-ico {
+      font-size: 11px;
+      opacity: .7;
+    }
+
+    .tab-add {
+      flex-shrink: 0;
+      border: 1px dashed var(--paper-line);
+      background: transparent;
+      border-radius: 10px 10px 0 0;
+      padding: 10px 18px;
+      min-width: 120px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      cursor: pointer;
+      align-self: flex-end;
+    }
+
+    .tab-add:hover {
+      color: var(--ink);
+      border-color: var(--ink-soft);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card .edge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 6px;
+    }
+
+    .child-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .child-name {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 22px;
+      margin: 0 0 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .child-sub {
+      color: var(--ink-soft);
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .child-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .child-actions button {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: underline;
+      padding: 4px;
+    }
+
+    .child-actions button:hover {
+      color: var(--red);
+    }
+
+    .child-actions button.lockbtn:hover {
+      color: var(--ink);
+    }
+
+    .balance-block {
+      margin: 22px 0 24px;
+    }
+
+    .balance-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--ink-soft);
+      margin: 0 0 4px;
+    }
+
+    .balance-value {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      font-size: 44px;
+      margin: 0;
+      transition: transform .25s ease;
+    }
+
+    .balance-value.pos {
+      color: var(--green);
+    }
+
+    .balance-value.neg {
+      color: var(--red);
+    }
+
+    .balance-value.bump {
+      transform: scale(1.04);
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 4px 14px rgba(35, 50, 77, 0.25);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--paper-line);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink-soft);
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-small {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .history {
+      margin-top: 22px;
+      border-top: 1px dashed var(--paper-line);
+      padding-top: 18px;
+      display: none;
+    }
+
+    .history.open {
+      display: block;
+    }
+
+    .history-empty {
+      color: var(--ink-soft);
+      font-size: 14px;
+      padding: 12px 0;
+    }
+
+    .entry {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .entry:last-child {
+      border-bottom: none;
+    }
+
+    .stamp {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .05em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      border: 1.5px solid currentColor;
+      transform: rotate(-6deg);
+    }
+
+    .stamp.dep {
+      color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .stamp.exp {
+      color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .entry-desc {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .entry-title {
+      font-size: 14px;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .entry-date {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-top: 1px;
+    }
+
+    .entry-amount {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .entry-amount.dep {
+      color: var(--green);
+    }
+
+    .entry-amount.exp {
+      color: var(--red);
+    }
+
+    .entry-del {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 4px 6px;
+      flex-shrink: 0;
+      border-radius: 6px;
+    }
+
+    .entry-del:hover {
+      color: var(--red);
+      background: var(--red-bg);
+    }
+
+    @keyframes stampIn {
+      from {
+        opacity: 0;
+        transform: scale(2.2) rotate(-14deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(-6deg);
+      }
+    }
+
+    .stamp.new {
+      animation: stampIn .35s ease-out;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--ink-soft);
+    }
+
+    .empty-state .big {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .empty-state h2 {
+      font-family: 'Fraunces', serif;
+      color: var(--ink);
+      font-size: 20px;
+      margin: 4px 0 6px;
+    }
+
+    .lock-card {
+      text-align: center;
+      padding: 40px 20px 34px;
+    }
+
+    .seal {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      border: 3px double var(--gold);
+      background: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .lock-title {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      margin: 0 0 4px;
+    }
+
+    .lock-sub {
+      color: var(--ink-soft);
+      font-size: 13px;
+      margin: 0 0 20px;
+    }
+
+    .pin-input {
+      width: 160px;
+      margin: 0 auto;
+      display: block;
+      text-align: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 26px;
+      letter-spacing: 14px;
+      padding: 12px 8px 12px 22px;
+      border-radius: 10px;
+      border: 1.5px solid var(--paper-line);
+      background: var(--paper);
+    }
+
+    .pin-input:focus {
+      outline: 2px solid var(--ink-soft);
+      outline-offset: 2px;
+    }
+
+    .lock-error {
+      color: var(--red);
+      font-size: 13px;
+      margin: 12px 0 0;
+      min-height: 16px;
+    }
+
+    .lock-actions {
+      margin-top: 20px;
+    }
+
+    @keyframes shake {
+
+      10%,
+      90% {
+        transform: translateX(-1px)
+      }
+
+      20%,
+      80% {
+        transform: translateX(2px)
+      }
+
+      30%,
+      50%,
+      70% {
+        transform: translateX(-4px)
+      }
+
+      40%,
+      60% {
+        transform: translateX(4px)
+      }
+    }
+
+    .shake {
+      animation: shake .4s;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 50, 77, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+      overflow-y: auto;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 380px;
+      padding: 24px;
+      animation: modalIn .18s ease-out;
+      margin: auto;
+    }
+
+    .modal.wide {
+      max-width: 460px;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .modal h3 {
+      font-family: 'Fraunces', serif;
+      margin: 0 0 4px;
+      font-size: 19px;
+    }
+
+    .modal .modal-sub {
+      color: var(--ink-soft);
+      font-size: 12px;
+      margin: 0 0 16px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--paper-line);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      background: var(--paper);
+    }
+
+    .field input.mono {
+      font-family: 'IBM Plex Mono', monospace;
+      letter-spacing: 4px;
+    }
+
+    .field input:focus {
+      outline: 2px solid var(--ink-soft);
+      outline-offset: 1px;
+    }
+
+    .type-toggle {
+      display: flex;
+      gap: 8px;
+    }
+
+    .type-toggle button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--paper-line);
+      background: var(--paper);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .type-toggle button.sel-dep.active {
+      border-color: var(--green);
+      color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .type-toggle button.sel-exp.active {
+      border-color: var(--red);
+      color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      justify-content: flex-end;
+    }
+
+    .color-pick {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .color-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .color-dot.active {
+      border-color: var(--ink);
+    }
+
+    .err-text {
+      color: var(--red);
+      font-size: 12px;
+      margin: 2px 0 0;
+      min-height: 14px;
+    }
+
+    .panel-section {
+      border-top: 1px dashed var(--paper-line);
+      padding-top: 16px;
+      margin-top: 16px;
+    }
+
+    .panel-section:first-of-type {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+    }
+
+    .panel-section h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--ink-soft);
+      margin: 0 0 10px;
+    }
+
+    .kid-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .kid-row .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .kid-row .kname {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .modal-close-x {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 12px;
+      margin-top: 36px;
+    }
+
+    /* ---------- Boot / loading ---------- */
+    .boot-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--paper);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .boot-overlay.hidden {
+      display: none;
+    }
+
+    .boot-seal {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px double var(--gold);
+      background: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      animation: spin 1.4s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .boot-text {
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .boot-error {
+      max-width: 420px;
+      text-align: center;
+      color: var(--red);
+      font-size: 13px;
+      padding: 0 20px;
+    }
+
+    @media (max-width: 480px) {
+      .balance-value {
+        font-size: 36px;
+      }
+
+      .card {
+        padding: 22px 18px;
+      }
+
+      .pin-input {
+        width: 140px;
+        letter-spacing: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="boot-overlay" id="bootOverlay">
+    <div class="boot-seal">🐷</div>
+    <p class="boot-text" id="bootText">Firebase'e bağlanıyor…</p>
+    <p class="boot-error" id="bootError"></p>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">🐷</div>
+        <div>
+          <h1>Kumbara Defteri</h1>
+          <p class="subtitle">Çocuklarının harçlığını kolayca takip et</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="today-chip" id="todayChip"></div>
+        <div class="conn-chip ok" id="connChip">☁️ Bağlı</div>
+        <button class="admin-chip" id="adminChip"></button>
+      </div>
+    </header>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div id="mainArea"></div>
+
+    <footer>Veriler Firebase (Firestore) üzerinde saklanır ve cihazlar arasında senkronize olur. PIN'ler gerçek
+      şifreleme değil, aile içi basit bir koruma sağlar.</footer>
+  </div>
+
+  <!-- First-run: create admin PIN -->
+  <div class="overlay" id="setupOverlay">
+    <div class="modal">
+      <h3>Yönetici PIN'i Oluştur</h3>
+      <p class="modal-sub">Çocuk ekleme/silme ve işlem silme gibi işlemler için 4 haneli bir yönetici PIN'i belirle. Bu
+        PIN'i sen (ebeveyn) hatırlayacaksın.</p>
+      <div class="field">
+        <label for="setupPin">Yönetici PIN'i (4 hane)</label>
+        <input id="setupPin" class="mono" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+      </div>
+      <div class="field">
+        <label for="setupPin2">PIN'i Tekrar Gir</label>
+        <input id="setupPin2" class="mono" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+      </div>
+      <p class="err-text" id="setupErr"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="submitSetup()">PIN'i Kaydet ve Başla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin login -->
+  <div class="overlay" id="adminLoginOverlay">
+    <div class="modal">
+      <button class="modal-close-x" onclick="closeAdminLogin()">✕</button>
+      <h3>Yönetici Girişi</h3>
+      <p class="modal-sub">Silme işlemleri ve çocuk yönetimi için yönetici PIN'ini gir.</p>
+      <div class="field">
+        <label for="adminLoginPin">Yönetici PIN'i</label>
+        <input id="adminLoginPin" class="mono" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+      </div>
+      <p class="err-text" id="adminLoginErr"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeAdminLogin()">Vazgeç</button>
+        <button class="btn btn-primary" onclick="submitAdminLogin()">Giriş Yap</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin panel -->
+  <div class="overlay" id="adminPanelOverlay">
+    <div class="modal wide">
+      <button class="modal-close-x" onclick="closeAdminPanel()">✕</button>
+      <h3>Yönetici Paneli</h3>
+      <p class="modal-sub">Çocuk ekle, PIN sıfırla, sil ve yönetici PIN'ini değiştir.</p>
+
+      <div class="panel-section">
+        <h4>Yeni Çocuk Ekle</h4>
+        <div class="field">
+          <label for="newChildName">İsim</label>
+          <input id="newChildName" type="text" placeholder="Örn. Ayşe" maxlength="30">
+        </div>
+        <div class="field">
+          <label for="newChildPin">PIN (4 hane)</label>
+          <input id="newChildPin" class="mono" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+        </div>
+        <div class="field">
+          <label for="newChildPin2">PIN Tekrar</label>
+          <input id="newChildPin2" class="mono" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+        </div>
+        <div class="field">
+          <label>Renk</label>
+          <div class="color-pick" id="colorPick"></div>
+        </div>
+        <p class="err-text" id="newChildErr"></p>
+        <button class="btn btn-primary btn-small" onclick="addChildFromPanel()">+ Çocuk Ekle</button>
+      </div>
+
+      <div class="panel-section">
+        <h4>Çocuklar</h4>
+        <div id="kidList"></div>
+      </div>
+
+      <div class="panel-section">
+        <h4>Yönetici PIN'ini Değiştir</h4>
+        <div class="field">
+          <label for="curAdminPin">Mevcut PIN</label>
+          <input id="curAdminPin" class="mono" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+        </div>
+        <div class="field">
+          <label for="newAdminPin">Yeni PIN</label>
+          <input id="newAdminPin" class="mono" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+        </div>
+        <p class="err-text" id="adminPinErr"></p>
+        <button class="btn btn-ghost btn-small" onclick="changeAdminPin()">PIN'i Güncelle</button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="adminLogout(); closeAdminPanel();">Yönetici Modundan Çık</button>
+        <button class="btn btn-primary" onclick="closeAdminPanel()">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset a child's PIN -->
+  <div class="overlay" id="resetPinOverlay">
+    <div class="modal">
+      <button class="modal-close-x" onclick="closeResetPin()">✕</button>
+      <h3 id="resetPinTitle">PIN Sıfırla</h3>
+      <div class="field">
+        <label for="resetPin1">Yeni PIN (4 hane)</label>
+        <input id="resetPin1" class="mono" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+      </div>
+      <div class="field">
+        <label for="resetPin2">Yeni PIN Tekrar</label>
+        <input id="resetPin2" class="mono" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+      </div>
+      <p class="err-text" id="resetPinErr"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeResetPin()">Vazgeç</button>
+        <button class="btn btn-primary" onclick="submitResetPin()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add transaction modal -->
+  <div class="overlay" id="txnOverlay">
+    <div class="modal">
+      <h3>Yeni İşlem</h3>
+      <div class="field">
+        <label>İşlem Türü</label>
+        <div class="type-toggle">
+          <button type="button" class="sel-dep" id="btnDep" onclick="setTxnType('deposit')">+ Para Yatır</button>
+          <button type="button" class="sel-exp" id="btnExp" onclick="setTxnType('expense')">− Harcama</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="txnAmount">Tutar (₺)</label>
+        <input id="txnAmount" type="number" min="0.01" step="0.01" placeholder="0,00">
+      </div>
+      <div class="field">
+        <label for="txnDesc">Açıklama</label>
+        <input id="txnDesc" type="text" placeholder="Örn. Haftalık harçlık" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="txnDate">Tarih</label>
+        <input id="txnDate" type="date">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeTxnModal()">Vazgeç</button>
+        <button class="btn btn-primary" onclick="saveTxn()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCkgKTcaGpg1kfEoibC47b-jmdQnxc8Kg4",
+      authDomain: "kumbara-defteri.firebaseapp.com",
+      projectId: "kumbara-defteri",
+      storageBucket: "kumbara-defteri.firebasestorage.app",
+      messagingSenderId: "1084907377519",
+      appId: "1:1084907377519:web:a247e3fd90ce5531f70e9a",
+      measurementId: "G-7NNH3BQL2Z"
+    };
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+    let fbApp, auth, db, familyDocRef;
+    let firebaseReady = false;
+
+    try {
+      fbApp = initializeApp(firebaseConfig);
+      auth = getAuth(fbApp);
+      db = getFirestore(fbApp);
+      familyDocRef = doc(db, 'kumbara', 'family');
+      firebaseReady = true;
+    } catch (e) {
+      console.error('Firebase başlatılamadı', e);
+      showBootError('Firebase yapılandırması eksik veya hatalı. Kod içindeki firebaseConfig alanını kendi Firebase projenle değiştirmen gerekiyor.');
+    }
+
+    /* =========================================================
+       STORAGE LAYER
+       getAll/saveAll yerine artık gerçek zamanlı bir Firestore
+       dinleyicisi (subscribe) kullanılıyor: families/kumbara/family
+       dokümanı tüm uygulama verisini (çocuklar, işlemler, admin PIN)
+       tek bir JSON belgesi olarak tutuyor. Basitlik için bilinçli
+       olarak böyle tasarlandı — bu ölçekte (aile içi kullanım)
+       sorun yaratmaz.
+       Oturum bilgisi (kimin admin modunda olduğu, hangi çocukların
+       kilidi açık) Firestore'a değil, sadece bu cihazın
+       sessionStorage'ına yazılır.
+    ========================================================= */
+    const SESSION_KEY = 'kumbaraDefteriSession';
+
+    const Store = {
+      subscribe(onData) {
+        if (!firebaseReady) return;
+        onSnapshot(familyDocRef, snap => {
+          if (snap.exists()) {
+            onData(snap.data());
+          } else {
+            const initial = { children: [], selectedId: null, adminPin: null };
+            setDoc(familyDocRef, initial).catch(e => console.error('İlk belge oluşturulamadı', e));
+            onData(initial);
+          }
+          setConnState(true);
+        }, err => {
+          console.error('Firestore dinleme hatası', err);
+          setConnState(false);
+        });
+      },
+      saveAll(data) {
+        if (!firebaseReady) return;
+        setDoc(familyDocRef, data).catch(e => {
+          console.error('Kaydedilemedi', e);
+          setConnState(false);
+        });
+      },
+      getSession() {
+        try {
+          const raw = sessionStorage.getItem(SESSION_KEY);
+          return raw ? JSON.parse(raw) : { isAdmin: false, unlockedIds: [] };
+        } catch (e) { return { isAdmin: false, unlockedIds: [] }; }
+      },
+      saveSession(s) {
+        try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) { }
+      }
+    };
+
+    function setConnState(ok) {
+      const chip = document.getElementById('connChip');
+      if (!chip) return;
+      chip.className = 'conn-chip ' + (ok ? 'ok' : 'err');
+      chip.textContent = ok ? '☁️ Bağlı' : '⚠️ Bağlantı yok';
+    }
+    function showBootError(msg) {
+      document.getElementById('bootText').textContent = 'Bağlanılamadı';
+      document.getElementById('bootError').textContent = msg;
+    }
+    function hideBoot() {
+      document.getElementById('bootOverlay').classList.add('hidden');
+    }
+
+    const PALETTE = [
+      { name: 'Altın', value: '#C9A227' },
+      { name: 'Orman', value: '#2F6F4E' },
+      { name: 'Bordo', value: '#B23A3A' },
+      { name: 'Lacivert', value: '#23324D' },
+      { name: 'Deniz', value: '#2F7A78' },
+      { name: 'Erik', value: '#6B4E9E' },
+    ];
+
+    let state = { children: [], selectedId: null, adminPin: null };
+    let session = Store.getSession();
+    let pendingChildColor = PALETTE[0].value;
+    let pendingTxnType = 'deposit';
+    let historyOpenId = null;
+    let pendingAdminAction = null;
+    let resetPinTargetId = null;
+    let firstLoadDone = false;
+
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+    function isPin(v) { return /^\d{4}$/.test(v || ''); }
+    function fmt(n) { return new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(n); }
+    function fmtDate(d) { return new Date(d + 'T00:00:00').toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' }); }
+    function balanceOf(child) { return child.transactions.reduce((sum, t) => sum + (t.type === 'deposit' ? t.amount : -t.amount), 0); }
+    function persist() { Store.saveAll(state); }
+    function persistSession() { Store.saveSession(session); }
+    function escapeHtml(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+    /* ---------- Boot ---------- */
+    function boot() {
+      document.getElementById('todayChip').textContent = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+      if (!firebaseReady) return;
+
+      signInAnonymously(auth).catch(err => {
+        console.error('Anonim giriş başarısız', err);
+        showBootError('Firebase kimlik doğrulaması başarısız: ' + err.message + '. Firebase Console > Authentication bölümünden "Anonymous" sağlayıcısını etkinleştirdiğinden emin ol.');
+      });
+
+      onAuthStateChanged(auth, user => {
+        if (!user) return;
+        Store.subscribe(data => {
+          state = data;
+          firstLoadDone = true;
+          hideBoot();
+          if (!state.adminPin) {
+            document.getElementById('setupOverlay').classList.add('open');
+          }
+          render();
+        });
+      });
+    }
+
+    function submitSetup() {
+      const p1 = document.getElementById('setupPin').value.trim();
+      const p2 = document.getElementById('setupPin2').value.trim();
+      const err = document.getElementById('setupErr');
+      if (!isPin(p1)) { err.textContent = 'PIN 4 haneli rakamlardan oluşmalı.'; return; }
+      if (p1 !== p2) { err.textContent = 'PIN\'ler eşleşmiyor.'; return; }
+      state.adminPin = p1;
+      persist();
+      document.getElementById('setupOverlay').classList.remove('open');
+      session.isAdmin = true;
+      persistSession();
+      render();
+    }
+
+    /* ---------- Admin auth ---------- */
+    function requireAdmin(callback) {
+      if (session.isAdmin) { callback(); return; }
+      pendingAdminAction = callback;
+      document.getElementById('adminLoginPin').value = '';
+      document.getElementById('adminLoginErr').textContent = '';
+      document.getElementById('adminLoginOverlay').classList.add('open');
+      setTimeout(() => document.getElementById('adminLoginPin').focus(), 50);
+    }
+    function closeAdminLogin() {
+      document.getElementById('adminLoginOverlay').classList.remove('open');
+      pendingAdminAction = null;
+    }
+    function submitAdminLogin() {
+      const val = document.getElementById('adminLoginPin').value.trim();
+      if (val !== state.adminPin) {
+        document.getElementById('adminLoginErr').textContent = 'PIN yanlış, tekrar dene.';
+        return;
+      }
+      session.isAdmin = true;
+      persistSession();
+      document.getElementById('adminLoginOverlay').classList.remove('open');
+      const cb = pendingAdminAction; pendingAdminAction = null;
+      render();
+      if (cb) cb();
+    }
+    function adminLogout() {
+      session.isAdmin = false;
+      persistSession();
+      render();
+    }
+    function renderAdminChip() {
+      const chip = document.getElementById('adminChip');
+      if (session.isAdmin) {
+        chip.className = 'admin-chip on';
+        chip.innerHTML = '🔓 Yönetici Modu · Panel';
+        chip.onclick = openAdminPanel;
+      } else {
+        chip.className = 'admin-chip';
+        chip.innerHTML = '🔒 Yönetici Girişi';
+        chip.onclick = () => requireAdmin(openAdminPanel);
+      }
+    }
+
+    /* ---------- Rendering ---------- */
+    function render() {
+      renderAdminChip();
+      renderTabs();
+      renderMain();
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById('tabs');
+      tabsEl.innerHTML = '';
+      state.children.forEach(child => {
+        const bal = balanceOf(child);
+        const unlocked = session.isAdmin || session.unlockedIds.includes(child.id);
+        const tab = document.createElement('button');
+        tab.className = 'tab' + (child.id === state.selectedId ? ' active' : '');
+        tab.onclick = () => { state.selectedId = child.id; persist(); render(); };
+        tab.innerHTML = `
+      <span class="ribbon" style="background:${child.color}"></span>
+      <span class="tname">${escapeHtml(child.name)} ${unlocked ? '' : '<span class="lock-ico">🔒</span>'}</span>
+      <span class="tbal">${unlocked ? fmt(bal) : '••••'}</span>
+    `;
+        tabsEl.appendChild(tab);
+      });
+      const addBtn = document.createElement('button');
+      addBtn.className = 'tab-add';
+      addBtn.textContent = '+ Çocuk Ekle';
+      addBtn.onclick = () => requireAdmin(() => openAdminPanel(true));
+      tabsEl.appendChild(addBtn);
+    }
+
+    function renderMain() {
+      const main = document.getElementById('mainArea');
+      if (state.children.length === 0) {
+        main.innerHTML = `
+      <div class="card">
+        <div class="empty-state">
+          <div class="big">🐖</div>
+          <h2>Henüz çocuk eklenmedi</h2>
+          <p>Başlamak için yönetici olarak bir çocuk ekle, sonra ona bir PIN belirle.</p>
+          <button class="btn btn-primary" onclick="requireAdmin(() => openAdminPanel(true))">+ Çocuk Ekle</button>
+        </div>
+      </div>`;
+        return;
+      }
+
+      let child = state.children.find(c => c.id === state.selectedId);
+      if (!child) { child = state.children[0]; state.selectedId = child.id; persist(); }
+
+      const unlocked = session.isAdmin || session.unlockedIds.includes(child.id);
+      if (!unlocked) { renderLockScreen(child); return; }
+
+      const bal = balanceOf(child);
+      const balClass = bal < 0 ? 'neg' : 'pos';
+      const sorted = [...child.transactions].sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
+      const isOpen = historyOpenId === child.id;
+
+      main.innerHTML = `
+    <div class="card">
+      <div class="edge" style="background:${child.color}"></div>
+      <div class="child-head">
+        <div>
+          <p class="child-name">${escapeHtml(child.name)} ${session.isAdmin ? '<span class="lock-ico" title="Yönetici olarak görüntülüyorsun">🔓</span>' : ''}</p>
+          <p class="child-sub">${child.transactions.length} işlem</p>
+        </div>
+        <div class="child-actions">
+          ${session.isAdmin ? '' : '<button class="lockbtn" onclick="lockChild(\'' + child.id + '\')">Kilitle</button>'}
+          ${session.isAdmin ? '<button onclick="removeChild(\'' + child.id + '\')">Çocuğu Sil</button>' : ''}
+        </div>
+      </div>
+
+      <div class="balance-block">
+        <p class="balance-label">Bakiye</p>
+        <p class="balance-value ${balClass}" id="balanceValue">${fmt(bal)}</p>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-primary" onclick="openTxnModal()">+ Yeni İşlem</button>
+        <button class="btn btn-ghost" onclick="toggleHistory('${child.id}')">${isOpen ? 'Geçmişi Gizle ▴' : 'Geçmiş İşlemler ▾'}</button>
+      </div>
+
+      <div class="history ${isOpen ? 'open' : ''}" id="historyBlock">
+        ${sorted.length === 0
+          ? '<p class="history-empty">Henüz işlem yok. İlk işlemi ekle.</p>'
+          : sorted.map(t => entryHtml(t)).join('')}
+      </div>
+    </div>
+  `;
+    }
+
+    function renderLockScreen(child) {
+      const main = document.getElementById('mainArea');
+      main.innerHTML = `
+    <div class="card lock-card">
+      <div class="edge" style="background:${child.color}"></div>
+      <div class="seal">🔒</div>
+      <p class="lock-title">${escapeHtml(child.name)}'nin hesabı kilitli</p>
+      <p class="lock-sub">Görmek için 4 haneli PIN'i gir</p>
+      <input id="childPinInput" class="pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+      <p class="lock-error" id="childPinErr"></p>
+      <div class="lock-actions">
+        <button class="btn btn-primary" onclick="verifyChildPin('${child.id}')">Kilidi Aç</button>
+      </div>
+    </div>
+  `;
+      const input = document.getElementById('childPinInput');
+      setTimeout(() => input.focus(), 50);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') verifyChildPin(child.id); });
+    }
+
+    function verifyChildPin(childId) {
+      const child = state.children.find(c => c.id === childId);
+      const input = document.getElementById('childPinInput');
+      const err = document.getElementById('childPinErr');
+      if (input.value.trim() === child.pin) {
+        if (!session.unlockedIds.includes(childId)) session.unlockedIds.push(childId);
+        persistSession();
+        render();
+      } else {
+        err.textContent = 'PIN yanlış, tekrar dene.';
+        const card = document.querySelector('.lock-card');
+        card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+        input.value = ''; input.focus();
+      }
+    }
+    function lockChild(childId) {
+      session.unlockedIds = session.unlockedIds.filter(id => id !== childId);
+      persistSession();
+      render();
+    }
+
+    function entryHtml(t) {
+      const isDep = t.type === 'deposit';
+      return `
+    <div class="entry">
+      <span class="stamp ${isDep ? 'dep' : 'exp'}">${isDep ? 'YATIRILDI' : 'HARCANDI'}</span>
+      <div class="entry-desc">
+        <div class="entry-title">${escapeHtml(t.desc || (isDep ? 'Para yatırma' : 'Harcama'))}</div>
+        <div class="entry-date">${fmtDate(t.date)}</div>
+      </div>
+      <div class="entry-amount ${isDep ? 'dep' : 'exp'}">${isDep ? '+' : '−'}${fmt(t.amount).replace('-', '')}</div>
+      ${session.isAdmin ? `<button class="entry-del" title="Sil" onclick="removeTxn('${t.id}')">🗑</button>` : ''}
+    </div>`;
+    }
+
+    function toggleHistory(childId) {
+      historyOpenId = (historyOpenId === childId) ? null : childId;
+      renderMain();
+    }
+
+    /* ---------- Admin panel ---------- */
+    function openAdminPanel(focusAdd) {
+      buildColorPicker();
+      renderKidList();
+      document.getElementById('newChildName').value = '';
+      document.getElementById('newChildPin').value = '';
+      document.getElementById('newChildPin2').value = '';
+      document.getElementById('newChildErr').textContent = '';
+      document.getElementById('curAdminPin').value = '';
+      document.getElementById('newAdminPin').value = '';
+      document.getElementById('adminPinErr').textContent = '';
+      document.getElementById('adminPanelOverlay').classList.add('open');
+      if (focusAdd) setTimeout(() => document.getElementById('newChildName').focus(), 80);
+    }
+    function closeAdminPanel() {
+      document.getElementById('adminPanelOverlay').classList.remove('open');
+      render();
+    }
+    function buildColorPicker() {
+      const wrap = document.getElementById('colorPick');
+      wrap.innerHTML = '';
+      pendingChildColor = PALETTE[state.children.length % PALETTE.length].value;
+      PALETTE.forEach(c => {
+        const dot = document.createElement('div');
+        dot.className = 'color-dot' + (c.value === pendingChildColor ? ' active' : '');
+        dot.style.background = c.value;
+        dot.title = c.name;
+        dot.onclick = () => { pendingChildColor = c.value; buildColorPicker(); };
+        wrap.appendChild(dot);
+      });
+    }
+    function renderKidList() {
+      const wrap = document.getElementById('kidList');
+      if (state.children.length === 0) {
+        wrap.innerHTML = '<p class="history-empty">Henüz çocuk yok.</p>';
+        return;
+      }
+      wrap.innerHTML = state.children.map(c => `
+    <div class="kid-row">
+      <span class="dot" style="background:${c.color}"></span>
+      <span class="kname">${escapeHtml(c.name)}</span>
+      <button class="btn btn-ghost btn-small" onclick="openResetPin('${c.id}')">PIN Sıfırla</button>
+      <button class="btn btn-danger btn-small" onclick="removeChild('${c.id}')">Sil</button>
+    </div>
+  `).join('');
+    }
+    function addChildFromPanel() {
+      const name = document.getElementById('newChildName').value.trim();
+      const p1 = document.getElementById('newChildPin').value.trim();
+      const p2 = document.getElementById('newChildPin2').value.trim();
+      const err = document.getElementById('newChildErr');
+      if (!name) { err.textContent = 'Lütfen bir isim gir.'; return; }
+      if (!isPin(p1)) { err.textContent = 'PIN 4 haneli rakamlardan oluşmalı.'; return; }
+      if (p1 !== p2) { err.textContent = 'PIN\'ler eşleşmiyor.'; return; }
+      const child = { id: uid(), name, color: pendingChildColor, pin: p1, transactions: [] };
+      state.children.push(child);
+      state.selectedId = child.id;
+      if (!session.unlockedIds.includes(child.id)) session.unlockedIds.push(child.id);
+      persist(); persistSession();
+      openAdminPanel();
+    }
+    function removeChild(id) {
+      const child = state.children.find(c => c.id === id);
+      if (!child) return;
+      if (!confirm(`${child.name} adlı çocuğu ve tüm işlem geçmişini silmek istediğine emin misin?`)) return;
+      state.children = state.children.filter(c => c.id !== id);
+      session.unlockedIds = session.unlockedIds.filter(cid => cid !== id);
+      if (state.selectedId === id) { state.selectedId = state.children.length ? state.children[0].id : null; }
+      persist(); persistSession();
+      renderKidList();
+      render();
+    }
+    function openResetPin(childId) {
+      resetPinTargetId = childId;
+      const child = state.children.find(c => c.id === childId);
+      document.getElementById('resetPinTitle').textContent = `${child.name} için Yeni PIN`;
+      document.getElementById('resetPin1').value = '';
+      document.getElementById('resetPin2').value = '';
+      document.getElementById('resetPinErr').textContent = '';
+      document.getElementById('resetPinOverlay').classList.add('open');
+    }
+    function closeResetPin() {
+      document.getElementById('resetPinOverlay').classList.remove('open');
+      resetPinTargetId = null;
+    }
+    function submitResetPin() {
+      const p1 = document.getElementById('resetPin1').value.trim();
+      const p2 = document.getElementById('resetPin2').value.trim();
+      const err = document.getElementById('resetPinErr');
+      if (!isPin(p1)) { err.textContent = 'PIN 4 haneli rakamlardan oluşmalı.'; return; }
+      if (p1 !== p2) { err.textContent = 'PIN\'ler eşleşmiyor.'; return; }
+      const child = state.children.find(c => c.id === resetPinTargetId);
+      child.pin = p1;
+      persist();
+      closeResetPin();
+    }
+    function changeAdminPin() {
+      const cur = document.getElementById('curAdminPin').value.trim();
+      const next = document.getElementById('newAdminPin').value.trim();
+      const err = document.getElementById('adminPinErr');
+      if (cur !== state.adminPin) { err.textContent = 'Mevcut PIN yanlış.'; return; }
+      if (!isPin(next)) { err.textContent = 'Yeni PIN 4 haneli rakamlardan oluşmalı.'; return; }
+      state.adminPin = next;
+      persist();
+      document.getElementById('curAdminPin').value = '';
+      document.getElementById('newAdminPin').value = '';
+      err.style.color = 'var(--green)';
+      err.textContent = 'Yönetici PIN\'i güncellendi.';
+    }
+
+    /* ---------- Transaction modal ---------- */
+    function openTxnModal() {
+      pendingTxnType = 'deposit';
+      setTxnType('deposit');
+      document.getElementById('txnAmount').value = '';
+      document.getElementById('txnDesc').value = '';
+      document.getElementById('txnDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('txnOverlay').classList.add('open');
+      setTimeout(() => document.getElementById('txnAmount').focus(), 50);
+    }
+    function closeTxnModal() { document.getElementById('txnOverlay').classList.remove('open'); }
+    function setTxnType(type) {
+      pendingTxnType = type;
+      document.getElementById('btnDep').classList.toggle('active', type === 'deposit');
+      document.getElementById('btnExp').classList.toggle('active', type === 'expense');
+    }
+    function saveTxn() {
+      const child = state.children.find(c => c.id === state.selectedId);
+      if (!child) return;
+      const amount = parseFloat(document.getElementById('txnAmount').value);
+      const desc = document.getElementById('txnDesc').value.trim();
+      const date = document.getElementById('txnDate').value || new Date().toISOString().slice(0, 10);
+      if (!amount || amount <= 0) { alert('Lütfen geçerli bir tutar gir.'); return; }
+      child.transactions.push({ id: uid(), type: pendingTxnType, amount, desc, date });
+      historyOpenId = child.id;
+      persist();
+      closeTxnModal();
+      render();
+      const bv = document.getElementById('balanceValue');
+      if (bv) { bv.classList.add('bump'); setTimeout(() => bv.classList.remove('bump'), 250); }
+      const firstStamp = document.querySelector('.entry .stamp');
+      if (firstStamp) { firstStamp.classList.add('new'); }
+    }
+    function removeTxn(id) {
+      if (!session.isAdmin) return;
+      const child = state.children.find(c => c.id === state.selectedId);
+      if (!child) return;
+      child.transactions = child.transactions.filter(t => t.id !== id);
+      persist();
+      render();
+    }
+
+    /* ---------- Global overlay behaviour ---------- */
+    document.querySelectorAll('.overlay').forEach(ov => {
+      ov.addEventListener('click', e => {
+        if (e.target === ov && ov.id !== 'setupOverlay') { ov.classList.remove('open'); }
+      });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.overlay.open').forEach(o => { if (o.id !== 'setupOverlay') o.classList.remove('open'); });
+      }
+    });
+
+    /* type="module" scriptler global scope'a otomatik eklenmez;
+       HTML içindeki onclick="..." çağrılarının çalışması için
+       ilgili fonksiyonları window'a bağlıyoruz. */
+    Object.assign(window, {
+      submitSetup, closeAdminLogin, submitAdminLogin, adminLogout, openAdminPanel, closeAdminPanel,
+      addChildFromPanel, removeChild, openResetPin, closeResetPin, submitResetPin, changeAdminPin,
+      openTxnModal, closeTxnModal, setTxnType, saveTxn, removeTxn, toggleHistory, lockChild,
+      verifyChildPin, requireAdmin
+    });
+
+    boot();
+  </script>
+</body>
+
+</html>
